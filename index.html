@@ -123,6 +123,7 @@ section{display:flex;flex-direction:column;gap:16px}
 .box.feature .mosaic img{width:100%;height:100%;display:block;object-fit:cover;background:#fff}
 .box.feature .mosaic .m0{grid-column:1/-1;aspect-ratio:2.4/1;object-fit:contain;padding:8px}
 .box.feature .mosaic .m1,.box.feature .mosaic .m2{aspect-ratio:4/3}
+.box.feature .mosaic img.fit{object-fit:contain;padding:6px}
 .box.feature .in{padding:20px 22px 20px;gap:10px}
 .box.feature .eyebrow{margin:0}
 .box.feature h3{font-size:1.6rem}
@@ -269,7 +270,7 @@ const P = {
     where:"Quadruped mobile manipulator for visual inspection in construction sites · MECH 501/502 · advisor Dr. Hussein Hussein · team of four",when:"September 2026 – May 2027",status:"live",statusText:"Fall design complete · spring build",
     summary:"A Unitree Go2 that walks through a building, localizes itself in the building's digital model (BIM), and checks each element against it, with a light camera arm we designed to see above and behind obstacles.",
     thumb:"img/go2.jpg",boxImg:"img/go2_square.jpg",
-    feature:{main:{img:"img/fyp_arm_go2.jpg",alt:"CAD renders of the camera arm on the Go2 at three inspection poses"},
+    feature:{title:"Quadruped inspection robot",team:"team of four",main:{img:"img/fyp_arm_go2.jpg",alt:"CAD renders of the camera arm on the Go2 at three inspection poses"},
       side:[{img:"img/go2.jpg",alt:"The Unitree Go2 robot"},{img:"img/fyp_liobim.jpg",alt:"LIO-BIM localization of the simulated Go2 in the BIM frame"}],
       lines:[["My part","Inspection pipeline: IFC-to-simulation tools, LIO-BIM localization, Nav2 navigation in the BIM frame, a memory of objects not in the BIM, and a BIM-linked inspection log."],
         ["Team","3-DOF camera arm with all servos at the base, designed to fold onto the robot while it walks."]],
@@ -288,21 +289,31 @@ const P = {
       {h:"Where I want to take it",p:"Run the full mission on the real Go2 in an AUB test area, with the arm reaching the views the body camera cannot, and measure localization error, coverage and verification accuracy against the fixed camera. Beyond the project, I want to keep working on autonomy for robots on construction and other real, unstructured sites."}]},
 
   sbr:{tab:"projects",title:"Self-balancing robot: from SISO to MIMO control",
-    where:"MECH 436 Control Systems (SISO) · MECH 653 System Analysis and Design, graduate (MIMO) · Dr. Naseem Daher",when:"SISO Nov – Dec 2025 · MIMO Sep 2026 – ongoing",status:"live",statusText:"MIMO stage in progress",
-    summary:"A two-wheeled robot first balanced with a single input and PID, now being extended to two independent motor inputs that control pitch, speed and heading.",
-    media:[{img:"img/sbr.jpg"}],chips:["State-space control","MIMO","Lagrangian modeling","Observers","LQR","MATLAB/Simulink","ESP32","OptiTrack"],
+    where:"MECH 436 Control Systems (SISO) · MECH 653 System Analysis and Design, graduate (MIMO) · Dr. Naseem Daher · team of three",when:"SISO Nov – Dec 2025 · MIMO Sep – Dec 2026",status:"done",statusText:"Completed",
+    summary:"A two-wheeled robot first balanced with one input and PID, then extended to two independent motors so it balances, holds a speed and steers, with Kalman filters that estimate the disturbances acting on it.",
+    thumb:"img/sbr_robot.jpg",
+    feature:{eyebrow:"Featured · MECH 653 graduate project",title:"Self-balancing robot: SISO to MIMO",team:"team of three",
+      main:{img:"img/sbr_loop.jpg",alt:"Control loop with two Kalman filters, pitch and yaw loops"},
+      side:[{img:"img/sbr_robot.jpg",alt:"The self-balancing robot as tested"},{img:"img/sbr_ramp_yaw.jpg",fit:true,alt:"Motor voltages, tilt and estimated yaw moment while one wheel climbs a ramp"}],
+      lines:[["Model","Six-state model split into a pitch/speed and a yaw subsystem by using the sum and difference of the two motor voltages."],
+        ["Control","Pole placement with integral action, two Kalman filters that also estimate a lumped force and yaw moment, on an ESP32-S3 at 500 Hz."],
+        ["Test","One wheel driving up a ramp, which disturbs pitch and heading at the same time."]],
+      chips:["MIMO state space","Kalman filter","Pole placement","System identification","ESP32"]},
+    media:[{img:"img/sbr_robot.jpg",fit:true,cap:"The robot as tested: ESP32-S3, L298N driver, geared DC motors with Hall encoders and an MPU6050 IMU."},{img:"img/sbr_loop.jpg",fit:true,cap:"The control loop, run every 2 ms: two Kalman filters feed a pitch loop and a yaw loop, with optional yaw-moment feed-forward."}],
+    chips:["State-space control","MIMO","Lagrangian modeling","Kalman filter","Disturbance estimation","Pole placement","System identification","Pure pursuit","MATLAB/Simulink","ESP32-S3"],
     blocks:[
-      {h:"Why",p:"A balancing robot is an unstable system that exercises the whole chain of modeling, analysis and control. Moving from one shared motor command to two independent ones turns it into a multivariable problem: the robot can now steer, follow a speed and reject disturbances while staying upright."},
-      {h:"Stage 1 · SISO (MECH 436, Nov – Dec 2025)",ul:["Designed and built the robot, modeled it as an inverted pendulum, and tuned a PID controller on pitch against sensor noise and actuator saturation.","Stabilized the hardware under applied load. With one command to both motors, heading cannot be controlled."]},
-      {h:"Stage 2 · MIMO (MECH 653, Sep 2026 – ongoing, team of three)",ul:[
-        "**Two inputs, three outputs.** Independent left and right motor voltages control pitch θ, forward velocity v and heading ψ.",
-        "**Model.** A six-state Lagrangian model, X = [x, v, θ, θ̇, ψ, ψ̇], with DC-motor dynamics, linearized about upright on level ground.",
-        "**Decoupling.** A sum/difference transform of the voltages splits the model into a pitch–translation block (driven by the sum) and a yaw block (driven by the difference).",
-        "**Structural analysis.** The velocity channel has a right-half-plane zero, which causes inverse response and limits how fast speed can be tracked. With a single common input, travel and heading are uncontrollable, and the IMU alone cannot observe them, so wheel encoders are added.",
-        "**Specifications.** Recover from a 5° tilt to within 0.5° in 1 s; follow a 0.10 m/s speed step within 5 s with ≤ 5% overshoot; turn 30° within 1 s to ±1°; respect the shared voltage limit |V_sum| + |V_diff| ≤ 2V_max.",
-        "**Applications.** A one-wheel platform climb (roll and unequal contact) and path following from encoder–IMU odometry, with cross-track RMS ≤ 0.05 m checked against OptiTrack.",
-        "**Next.** Pole placement vs. LQR with an observer and integral action, robustness checks with saturation, noise and delay, then hardware tests on the ESP32 at 200–500 Hz."]},
-      {h:"Progress",box:true,ul:["SISO stage complete: robot balanced on hardware.","MIMO stage: equations of motion, linear six-state model, structural analysis and control objectives complete; controller design, simulation and hardware testing next."]}]},
+      {h:"Why",p:"A balancing robot is an unstable system that exercises the whole chain of modeling, analysis and control. With one equal voltage on both motors the robot can balance but not steer, and the six-state model is not even controllable. Driving the left and right motors independently turns it into a two-input, three-output problem: stay upright, hold a forward speed and hold a heading, while rejecting disturbances."},
+      {h:"Stage 1 · SISO (MECH 436, Nov – Dec 2025)",ul:["Designed and built the robot, modeled it as an inverted pendulum, and tuned a PID controller on pitch against sensor noise and actuator saturation.","Stabilized the hardware under applied load; with one command to both motors, heading could not be controlled, which led to the MIMO stage."]},
+      {h:"Stage 2 · MIMO (MECH 653, Sep – Dec 2026)",ul:[
+        "**Model and decoupling.** A linear six-state Lagrangian model with DC-motor dynamics; writing the inputs as the sum and difference of the two voltages splits it into a pitch/speed subsystem and a yaw subsystem, the same structure as the early JOE robot.",
+        "**Identifying the real plant.** We measured the actuator instead of trusting the datasheet: the gearbox ratio and the series resistance were different from what we assumed, so the motors were much weaker than in the design model.",
+        "**Controller.** Pole placement with integral action in I-PD form for each subsystem, so a reference step does not kick the voltage and disturb the balance; a shared voltage limit that gives priority to balance.",
+        "**Disturbance estimation.** Two steady-state Kalman filters estimate the states together with a lumped force on the pitch subsystem and a yaw moment, both modelled as extra states.",
+        "**Redesign, not trial and error.** When the robot turned out weaker than designed, we re-placed the poles against twelve plant variants covering the uncertainty, after which the tilt-recovery and heading specifications passed.",
+        "**One-wheel ramp.** A ramp under the right wheel only disturbs both subsystems at once: the filter picked up the yaw moment and the integrators supplied the corrective voltages. We also compared feeding the estimated moment forward against integral action alone.",
+        "**Path following.** Pure pursuit on encoder odometry, driving a D-shaped path back to the start after the ramp."]},
+      {h:"Results on the robot",gallery:[{img:"img/sbr_ramp_yaw.jpg",fit:true,cap:"Yaw on the ramp: left and right motor voltages, tilt, the estimated yaw moment and the differential voltage with its integral part, through up-slope, top, down and landing."},{img:"img/sbr_estimates.jpg",fit:true,cap:"State estimates over the ramp: the Kalman filter's tilt against the accelerometer and the integrated gyro, and the other estimated states."}]},
+      {h:"What I learned",learned:true,ul:["**Measure the plant before trusting the model.** The real actuator was much weaker than the datasheet suggested; identifying it was the step that made the rest work.","**When the plant does not match, redesign systematically.** Placing the poles against a set of plant variants gave a controller that worked across the uncertainty, instead of hand-tuning gains on the robot.","**Matched and unmatched disturbances behave differently.** The yaw moment enters where the input acts, so it can be cancelled directly; the force on the pitch subsystem cannot, which is why we only fed the yaw estimate forward.","**Know what your sensors cannot see.** The encoders could not detect a real veer caused by the longer slope path under one wheel; fusing gyro and encoder heading and checking against OptiTrack are the next steps."]}]},
 
   nxp:{tab:"projects",title:"NXP Cup autonomous racing vehicle",where:"Team competition",when:"February – May 2025",status:"done",statusText:"Completed",
     summary:"A small autonomous race car with a modular ROS 2 software stack.",
@@ -311,6 +322,17 @@ const P = {
       {h:"Why",p:"The NXP Cup is an inter-university autonomous racing competition: the car has to follow a track as fast as possible with onboard sensing only."},
       {h:"What I did",ul:["Assembled the competition kit: sensors, actuators, control board and power module.","Built a modular ROS 2 node graph with separate perception, localization, planning and actuation nodes.","Optimized a minimum-time racing line under vehicle-dynamics constraints and validated it in Gazebo and on track."]},
       {h:"Results",box:true,ul:["Complete perception-to-actuation stack running on the car.","Took part in Beirut Digital District training sessions with teams from other universities."]}]},
+
+  pd525:{tab:"projects",title:"OrbitScan: low-cost 3D scanner for finger prosthetics",
+    where:"MECH 525 Product Design and Development · Dr. Samir Mustapha · team of five",when:"Fall 2026",status:"done",statusText:"Prototype demonstrated",
+    summary:"A turntable and motorised arm that move a clinic's own phone around a finger cast, with our software turning the photos into a scaled 3D file ready for CAD.",
+    thumb:"img/pd_rig.jpg",boxImg:"img/pd_rig.jpg",
+    media:[{img:"img/pd_rig.jpg",cap:"The finished rig scanning a finger cast, with the phone on the arm and the LED ring lighting the turntable."},{img:"img/pd_stl.jpg",fit:true,cap:"A closed STL of a clay figure built by the rig, shown from four sides."}],
+    chips:["Customer needs","Concept selection","3D printing","ESP32 + stepper motors","Photogrammetry (COLMAP)","Business model"],
+    blocks:[
+      {h:"The need",p:"A silicone finger prosthetic stays on by suction alone, so the fit is everything, and today it comes from a cast copied by hand and judged by eye. Going digital means either a scanner costing thousands of dollars or a modelling specialist, which most small clinics cannot afford. We screened 15 opportunities with interviews, surveys and benchmarking, and met prosthetic clinics in Lebanon, before settling on this one."},
+      {h:"The product",ul:["**Orbit Rig:** a 3D-printed turntable holds the cast while a motorised arm carries the clinic's own phone at a fixed distance through fixed angles; a dot mat under the cast gives the software fixed points and the scale.","**OrbitScan:** our software moves the rig, triggers the phone, hides the background, builds the model with COLMAP, scales it from the dots, and saves a closed STL with a case sheet: the clinician places the cast and presses one button.","Twenty concepts were screened, the rig went through three design iterations, and it was built for about US$220 and demonstrated working end to end in class."]},
+      {h:"What I learned",learned:true,ul:["**Simulation did not show the main problem.** On the real rig the still background stopped the reconstruction until we masked and cropped every photo; testing on the real object earlier would have shown it.","**A specification needs a way to test it.** A plain white cast gave too little texture to match, and without a calibrated reference we could not prove sub-millimetre accuracy, so surface preparation and a proper accuracy test are the next steps.","**Product thinking next to engineering:** customer interviews, specifications, cost and a business model shaped what we built as much as the mechanics did."]}]},
 
   heatsink:{tab:"projects",title:"Heat sink fin optimization",where:"MECH 510 Design of Thermal Systems · team of three",when:"Fall 2026",status:"done",statusText:"Completed",
     summary:"Finding the fin layout that removes the most heat within a pressure-drop limit, with a calibrated physics model and a neural-network model, optimized in MATLAB.",
@@ -342,7 +364,7 @@ const P = {
       {h:"Experiment",ul:["Fabricated a Plexiglass chip with a serpentine channel by CNC machining and built a syringe pump driven by an Arduino-controlled linear actuator.","Ran dyed-water tests; results showed how sensitive mixing is to small flow imbalances and leakage, which the models do not capture."]},
       {h:"What I took from it",learned:true,ul:["How to take a physical problem, write its governing equations, simplify them with non-dimensional analysis, and solve them numerically in ANSYS.","The same modeling mindset I now use in thermal-system optimization and in modeling robots for control: a clear mathematical model first, then simulation, then the real system."]}]}
 };
-const ORDER={research:["vislam","rl"],projects:["fyp","sbr","nxp","heatsink","microfluidic"]};
+const ORDER={research:["vislam","rl"],projects:["fyp","sbr","nxp","pd525","heatsink","microfluidic"]};
 const MINI=[
   {img:"img/boat.jpg",title:"Boat build",meta:"Manufacturing project",short:"built and pool-tested a small motor-driven boat",p:"Fabricated and assembled a small motor-driven boat, then tested it in the pool."},
   {ph:"LabVIEW · Arduino",title:"Closed-loop irrigation system",meta:"May 2025",short:"sensor-driven closed-loop control in LabVIEW",p:"Led the design of irrigation driven by soil-moisture and solar-radiation sensing, with live monitoring and manual override in LabVIEW."},
@@ -352,8 +374,8 @@ const COURSES=[
     learn:["State-space modeling of multivariable systems and linearization about an operating point.","Controllability and observability (rank and PBH tests), poles and zeros of MIMO systems, and how right-half-plane zeros limit performance.","State feedback by pole placement and LQR, observers and integral action."]},
   {code:"MECH 510",title:"Design of Thermal Systems: optimization",when:"Fall 2026",link:"heatsink",
     learn:["Formulating design problems as optimization: design variables, objective and constraints.","Search methods for constrained optimization, implemented in MATLAB.","Data-driven surrogates (neural networks) trained on experiments, compared with physics-based models."]},
-  {code:"MECH 525",title:"Product Design and Development",when:"Fall 2026",
-    learn:["Identifying customer needs through interviews and surveys, and benchmarking competitors and patents.","Concept generation and selection with weighted decision matrices, prototyping, and pitching a product to the market.","Course project: we screened 15 opportunities and are converging on a low-cost 3D-scanning workflow for prosthetic socket design, motivated by the WHO estimate that only 1 in 10 people who need prosthetic or orthotic devices have access to them."]}];
+  {code:"MECH 525",title:"Product Design and Development",when:"Fall 2026",link:"pd525",
+    learn:["Identifying customer needs through interviews and surveys, and benchmarking competitors and patents.","Concept generation and selection with weighted decision matrices, prototyping, and pitching a product to the market.","Course project: from 15 screened opportunities to OrbitScan, a low-cost 3D scanner for finger prosthetics that we built, tested and pitched."]}];
 const CLINES=[
   ["MECH 436","Control Systems","Classical feedback control: transfer-function modeling, time- and frequency-domain analysis, root-locus and frequency-response design, and PID control, applied to balancing the self-balancing robot."],
   ["MECH 420","Mechanical Design I","Designing machine elements against static and fatigue failure: stress analysis, failure theories, shafts and fasteners."],
@@ -369,9 +391,9 @@ const tone=p=>p.org?` tone-${p.org}`:"";
 const orgTag=p=>p.org?`<span class="org">${esc(p.orgLabel)}</span>`:"";
 const fig=m=>`<figure${m.fit?' class="fit"':""}>${m.video?`<video controls muted playsinline preload="metadata" poster="${m.poster||""}"><source src="${m.video}" type="video/mp4"></video>`:`<img src="${m.img}" alt="${esc(m.cap||"")}" loading="lazy">`}${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:""}</figure>`;
 function featureBox(id){const p=P[id],f=p.feature;
-  return `<a class="box feature" href="#${id}"><div class="mosaic"><img class="m0" src="${f.main.img}" alt="${esc(f.main.alt)}" loading="lazy">${f.side.map((m,i)=>`<img class="m${i+1}" src="${m.img}" alt="${esc(m.alt)}" loading="lazy">`).join("")}</div>
-  <div class="in"><span class="eyebrow">Featured · ${esc(p.title)}</span><div class="head"><h3>Quadruped inspection robot</h3>${status(p)}</div>
-  <span class="mono muted">${esc(p.when)} · team of four</span><p>${esc(p.summary)}</p>
+  return `<a class="box feature" href="#${id}"><div class="mosaic"><img class="m0" src="${f.main.img}" alt="${esc(f.main.alt)}" loading="lazy">${f.side.map((m,i)=>`<img class="m${i+1}${m.fit?" fit":""}" src="${m.img}" alt="${esc(m.alt)}" loading="lazy">`).join("")}</div>
+  <div class="in"><span class="eyebrow">${esc(f.eyebrow||"Featured · "+p.title)}</span><div class="head"><h3>${esc(f.title||p.title)}</h3>${status(p)}</div>
+  <span class="mono muted">${esc(p.when)}${f.team?" · "+esc(f.team):""}</span><p>${esc(p.summary)}</p>
   <dl>${f.lines.map(l=>`<div><dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd></div>`).join("")}</dl>${chips(f.chips)}<span class="go">View project →</span></div></a>`}
 function box(id){const p=P[id];if(p.feature)return featureBox(id);const src=p.boxImg||p.thumb||(p.media&&p.media.find(m=>m.img)||{}).img;const fit=p.media&&p.media.find(m=>m.img===src&&m.fit);
   return `<a class="box" href="#${id}">${src?`<img class="pic${fit||id==="fyp"?" contain":""}" src="${src}" alt="" loading="lazy">`:""}<div class="in"><div class="head"><h3>${esc(p.title)}</h3>${status(p)}</div>
@@ -400,7 +422,7 @@ const V={
         <div class="key"><span><b>88.8%</b> of the achievable damage reduction (NDS) on trained maps</span><span><b>6×</b> the tabular Q-learning baseline (13.9%)</span></div>
         <span class="more">Read more →</span></a></div></section>
     <section><span class="eyebrow">Publications</span><ul class="pubs"><li>${esc(P.vislam.pub)}</li></ul></section>
-    <section><span class="eyebrow">Currently</span><div class="list">${["fyp","sbr"].map(entry).join("")}</div></section>`,
+    <section><span class="eyebrow">Currently</span><div class="list">${["fyp"].map(entry).join("")}</div></section>`,
   research:()=>`<section><h2>Research</h2><p class="muted">Two completed research projects: state estimation for aerial robots at KFUPM, and learning-based decision making for ground vehicles at AUB.</p></section><div class="list">${ORDER.research.map(entry).join("")}</div>`,
   projects:()=>`<section><h2>Projects</h2><p class="muted">Engineering projects, most of them from courses, ordered by how much they shaped my direction.</p></section>
     <div class="boxes">${ORDER.projects.map(box).join("")}</div>
