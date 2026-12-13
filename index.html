@@ -105,18 +105,33 @@ section{display:flex;flex-direction:column;gap:16px}
 .boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .box{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
 .box:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
-.box:first-child{grid-column:1/-1;justify-self:center;width:min(100%,440px)}
+.box:first-child:not(.feature){grid-column:1/-1;justify-self:center;width:min(100%,440px)}
 .box .pic{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#fff;border-bottom:1px solid var(--line)}
-.box:first-child .pic{aspect-ratio:1/1;object-fit:contain;background:#fff}
-.box:first-child .in{align-items:center;text-align:center}
-.box:first-child .head{justify-content:center}
+.box:first-child:not(.feature) .pic{aspect-ratio:1/1;object-fit:contain;background:#fff}
+.box:first-child:not(.feature) .in{align-items:center;text-align:center}
+.box:first-child:not(.feature) .head{justify-content:center}
 .box .pic.contain{object-fit:contain}
 .box .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .box h3{font-size:1.3rem}
-.box:first-child h3{font-size:1.55rem}
+.box:first-child:not(.feature) h3{font-size:1.55rem}
 .box .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
 .box p{color:var(--muted);font-size:.96rem}
 .box .go{margin-top:auto;padding-top:6px;font:500 .82rem var(--mono);color:var(--accent)}
+/* featured FYP card (first project box) */
+.box.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-width:1px;border-color:var(--accent)}
+.box.feature .mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:2px;background:var(--line);border-right:1px solid var(--line)}
+.box.feature .mosaic img{width:100%;height:100%;display:block;object-fit:cover;background:#fff}
+.box.feature .mosaic .m0{grid-column:1/-1;aspect-ratio:2.4/1;object-fit:contain;padding:8px}
+.box.feature .mosaic .m1,.box.feature .mosaic .m2{aspect-ratio:4/3}
+.box.feature .in{padding:20px 22px 20px;gap:10px}
+.box.feature .eyebrow{margin:0}
+.box.feature h3{font-size:1.6rem}
+.box.feature dl{margin:2px 0 0;display:flex;flex-direction:column;gap:8px}
+.box.feature dl div{display:grid;grid-template-columns:72px 1fr;gap:10px;font-size:.9rem}
+.box.feature dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);padding-top:3px}
+.box.feature dd{margin:0;color:var(--muted)}
+.box.feature .chips{margin-top:2px}
+@media (max-width:760px){.box.feature{grid-template-columns:1fr}.box.feature .mosaic{border-right:0;border-bottom:1px solid var(--line)}}
 /* small horizontal items (peripheral projects, not clickable) */
 .smalls{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
 .small{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
@@ -251,18 +266,26 @@ const P = {
         figs:[{img:"img/rl_traj.jpg",cap:"Learned (greedy) trajectories on three maps at moderate hazard density. Line colour is the speed chosen at each step (0.15–0.30 m/step); the grey band is the wheel track (±0.4 m); ✕ marks a hazard contact."}]}]},
 
   fyp:{tab:"projects",title:"Final Year Project",
-    where:"Quadruped robot for BIM-based building inspection · advisor Dr. Hussein Hussein · team of four",when:"September 2026 – May 2027",status:"live",statusText:"In progress",
-    summary:"A Unitree Go2 that walks through a building, checks each element against the building's digital model (BIM), and reports what is missing or misplaced.",
+    where:"Quadruped mobile manipulator for visual inspection in construction sites · MECH 501/502 · advisor Dr. Hussein Hussein · team of four",when:"September 2026 – May 2027",status:"live",statusText:"Fall design complete · spring build",
+    summary:"A Unitree Go2 that walks through a building, localizes itself in the building's digital model (BIM), and checks each element against it, with a light camera arm we designed to see above and behind obstacles.",
     thumb:"img/go2.jpg",boxImg:"img/go2_square.jpg",
-    media:[{video:"img/fyp_go2.mp4",poster:"img/fyp_go2_poster.jpg",cap:"Our Unitree Go2 on campus stairs."},{img:"img/go2.jpg",fit:true,cap:"Unitree Go2, the robot platform."}],
-    chips:["Unitree Go2","ROS 2","LIO-BIM","Semantic voxel map","Nav2","BIM / IFC","Vision-language models"],
+    feature:{main:{img:"img/fyp_arm_go2.jpg",alt:"CAD renders of the camera arm on the Go2 at three inspection poses"},
+      side:[{img:"img/go2.jpg",alt:"The Unitree Go2 robot"},{img:"img/fyp_liobim.jpg",alt:"LIO-BIM localization of the simulated Go2 in the BIM frame"}],
+      lines:[["My part","Inspection pipeline: IFC-to-simulation tools, LIO-BIM localization, Nav2 navigation in the BIM frame, a memory of objects not in the BIM, and a BIM-linked inspection log."],
+        ["Team","3-DOF camera arm with all servos at the base, designed to fold onto the robot while it walks."]],
+      chips:["ROS 2 Jazzy","LIO-BIM","Nav2","IFC / BIM","Gazebo"]},
+    media:[{video:"img/fyp_go2.mp4",poster:"img/fyp_go2_poster.jpg",cap:"Our Unitree Go2 on campus stairs."},{img:"img/fyp_arm_go2.jpg",fit:true,cap:"The camera arm (Design E) on the Go2's expansion dock at three inspection poses (SolidWorks assembly)."}],
+    chips:["Unitree Go2","ROS 2 Jazzy","Gazebo Harmonic","LIO-BIM","Nav2","IFC / BIM","IfcOpenShell","Vision-language models","Pinocchio","SolidWorks"],
     blocks:[
-      {h:"Why",p:"Buildings are inspected by people walking the site with a checklist, which is slow, inconsistent, and dangerous in damaged buildings. Most modern buildings have a 3D digital model (BIM) that a robot can check reality against, treating the model as a useful but uncertain reference."},
-      {h:"System overview",figs:[{img:"img/fyp_pipeline.png",cap:"The inspection pipeline (my lead) and the robotic-arm design pipeline (teammates) share a map and camera viewpoints and merge into one robot that produces an on-site inspection report."}]},
-      {h:"My role and tasks",ul:["I lead the inspection pipeline with one teammate; the other pair designs the camera arm and its next-best-view planner.","**BIM-referenced localization:** deploy and tune LIO-BIM on the Go2 (IFC model preparation, AprilTags, sensor calibration), validating on recorded data before running live.","**Semantic 3D map and costmap:** a probabilistic voxel map initialized from the BIM, where LiDAR hits confirm modeled structure and temporary obstacles fade over time.","**Navigation and mission logic:** Nav2 with a cost-aware planner, a local controller and recovery behaviours for the Go2, and a mission manager that orders targets and replans when a view is blocked.","**Verification:** a vision-language model receives each image with the element's BIM data and judges whether it is present and installed.","**Integration:** input on the arm's requirements, mounting, payload and stability, and the interfaces and coordinate frames between the two halves."]},
-      {h:"What I am studying",ul:["Inspection pipelines for quadruped robots, starting from an end-to-end BIM-based quadruped inspection system (Tuomisto et al., Automation in Construction, 2026).","LIO-BIM: real-time LiDAR-inertial localization against BIM models, robust to differences between model and reality (Stührenberg & Smarsly, Advanced Engineering Informatics, 2025).","Probabilistic (log-odds) voxel mapping, cost-aware navigation in Nav2, and the use of vision-language models for verification."]},
-      {h:"Where I want to take it",p:"Run the full mission on site in an AUB building and measure mission success rate, usable-image rate, verification accuracy and localization error, then merge the arm so the robot can inspect elements above and behind obstacles. Beyond the project, I want to keep working on autonomy for robots in construction and other real, unstructured sites."},
-      {h:"Progress",box:true,ul:["Literature review and system architecture complete.","Interfaces between the inspection pipeline and the arm defined, so both halves can be developed in parallel.","Implementation of the inspection pipeline under way."]}]},
+      {h:"Why",p:"Quadruped robots can already walk a construction site, climb stairs and step over clutter, but a camera fixed on the body only sees from the body's height, so elements above or behind objects and inside cavities cannot be seen from any safe posture. Most buildings today also have a 3D digital model (BIM). Our project puts the two together: the robot localizes itself inside the BIM, goes to each element that needs checking, and a light camera arm places the camera where the body cannot."},
+      {h:"System overview",figs:[{img:"img/fyp_pipeline.png",cap:"Two pipelines developed in parallel: the inspection pipeline (my part) and the camera-arm design (teammates). They meet at a shared BIM-aware map and at the camera viewpoints the planner chooses for the robot base and the arm together."}]},
+      {h:"My role: the inspection pipeline",ul:["I work on the inspection pipeline with one teammate, in simulation first (Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic with the lab's Go2 model and gait controller), so each part can be checked against ground truth before going on the robot.","**One IFC file as the source of everything:** our Python tools (IfcOpenShell) turn a single IFC model into the Gazebo world, the LIO-BIM feature point cloud and the navigation map, all in the same coordinates. A new inspection target is just a new IFC element with a property set the robot can read.","**Localization in the BIM frame:** chose LIO-BIM over AMCL on a 2D map, since it is open-source, 3D, and only applies the BIM where the scan actually matches it, so differences between the site and the model do not pull the estimate off; built and tuned it for the Go2.","**Navigation:** Nav2 with a global costmap in BIM coordinates and a local costmap from live LiDAR; fixed false obstacles caused by floor returns when the robot pitches while walking.","**Memory of objects not in the BIM:** a layer between the BIM and the live sensors that records site objects (pallets, rebar, barriers) during a mission, lets them fade with age, gives them a soft cost on the next mission so the planner goes around them, and deletes them once the robot sees the area empty.","**Mission and BIM link:** a mission node picks a viewpoint around each target, sends the robot there, and logs every image with the target's GlobalId, so each observation is tied to its BIM element."]},
+      {h:"Fall work in pictures",gallery:[{img:"img/fyp_ifc_gazebo.jpg",fit:true,cap:"The IFC sample house with an added fire-extinguisher target (Blender + Bonsai), and the Gazebo world generated from the same file."},{img:"img/fyp_liobim.jpg",fit:true,cap:"LIO-BIM on the simulated Go2: BIM feature points matched against the live scan, with the estimated path."},{img:"img/fyp_memory.jpg",fit:true,cap:"Memory experiment: without memory the robot only finds the barrier when it arrives; on the next mission the remembered site objects (red) are avoided."},{img:"img/fyp_arm_poses.jpg",fit:true,cap:"The teammates' camera arm on its adapter plate: home pose, reaching forward and up, and folded on its cradle for walking (CAD render)."}]},
+      {h:"The camera arm (teammates)",p:"The other pair designed a 3-DOF arm through six versions to a build-ready design: all three servos sit at the base and the elbow is driven through a gear set, a crank and a parallelogram push-rod (like the Go2's own legs), which keeps the arm's weight close to the robot. A Raspberry Pi camera at the end sends images over Wi-Fi. Analysis of the Go2's gait showed the arm has to fold onto a cradle with its servos off while the robot walks. My input was on the interfaces: the shared map, the viewpoint requests, and the joint limits and 50 mm clearance the planner has to respect."},
+      {h:"What I learned this semester",learned:true,ul:["**Generate everything from one model.** Building the simulated site, the localization prior and the navigation map from the same IFC file means they can never disagree, and simulation gives a ground truth that separates localization errors from navigation errors.","**The BIM is a reference, not the truth.** A real site has pallets, barriers and missing walls that are not in the model, so the robot needs a way to remember what it found and to forget it when it is gone.","**Every layer depends on localization.** When localization drifted between two long parallel walls, the memory layer wrongly deleted an object that was still there; the memory needs rules that tolerate drift, not just a better map."]},
+      {h:"Progress",box:true,ul:["**Fall (done):** requirements, constraints and literature review; IFC-to-simulation tools; LIO-BIM localization, Nav2 navigation, memory layer and BIM-linked inspection log, tested end to end in Gazebo on a sample house; camera arm designed to a build-ready prototype.","**Spring (planned):** model the real test area in IFC and survey AprilTags; run LIO-BIM and Nav2 on the real Go2; replace the 2D map with the 3D BIM-aware map; plan viewpoints for the base and arm together; add vision-language-model verification; build and mount the arm, then compare image coverage against the fixed camera in three scenarios."]},
+      {h:"What I am studying",ul:["An end-to-end BIM-based quadruped inspection system, which our pipeline follows and extends with the arm (Tuomisto et al., Automation in Construction, 2026).","LIO-BIM: real-time LiDAR-inertial localization against BIM models, robust to differences between model and reality (Stührenberg & Smarsly, Advanced Engineering Informatics, 2025).","BIM-aware 3D mapping, viewpoint planning with ray-cast coverage scores, and the use of vision-language models to verify whether an element is present and installed."]},
+      {h:"Where I want to take it",p:"Run the full mission on the real Go2 in an AUB test area, with the arm reaching the views the body camera cannot, and measure localization error, coverage and verification accuracy against the fixed camera. Beyond the project, I want to keep working on autonomy for robots on construction and other real, unstructured sites."}]},
 
   sbr:{tab:"projects",title:"Self-balancing robot: from SISO to MIMO control",
     where:"MECH 436 Control Systems (SISO) · MECH 653 System Analysis and Design, graduate (MIMO) · Dr. Naseem Daher",when:"SISO Nov – Dec 2025 · MIMO Sep 2026 – ongoing",status:"live",statusText:"MIMO stage in progress",
@@ -345,7 +368,12 @@ const status=p=>`<span class="status ${p.status}">${esc(p.statusText)}</span>`;
 const tone=p=>p.org?` tone-${p.org}`:"";
 const orgTag=p=>p.org?`<span class="org">${esc(p.orgLabel)}</span>`:"";
 const fig=m=>`<figure${m.fit?' class="fit"':""}>${m.video?`<video controls muted playsinline preload="metadata" poster="${m.poster||""}"><source src="${m.video}" type="video/mp4"></video>`:`<img src="${m.img}" alt="${esc(m.cap||"")}" loading="lazy">`}${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:""}</figure>`;
-function box(id){const p=P[id];const src=p.boxImg||p.thumb||(p.media&&p.media.find(m=>m.img)||{}).img;const fit=p.media&&p.media.find(m=>m.img===src&&m.fit);
+function featureBox(id){const p=P[id],f=p.feature;
+  return `<a class="box feature" href="#${id}"><div class="mosaic"><img class="m0" src="${f.main.img}" alt="${esc(f.main.alt)}" loading="lazy">${f.side.map((m,i)=>`<img class="m${i+1}" src="${m.img}" alt="${esc(m.alt)}" loading="lazy">`).join("")}</div>
+  <div class="in"><span class="eyebrow">Featured · ${esc(p.title)}</span><div class="head"><h3>Quadruped inspection robot</h3>${status(p)}</div>
+  <span class="mono muted">${esc(p.when)} · team of four</span><p>${esc(p.summary)}</p>
+  <dl>${f.lines.map(l=>`<div><dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd></div>`).join("")}</dl>${chips(f.chips)}<span class="go">View project →</span></div></a>`}
+function box(id){const p=P[id];if(p.feature)return featureBox(id);const src=p.boxImg||p.thumb||(p.media&&p.media.find(m=>m.img)||{}).img;const fit=p.media&&p.media.find(m=>m.img===src&&m.fit);
   return `<a class="box" href="#${id}">${src?`<img class="pic${fit||id==="fyp"?" contain":""}" src="${src}" alt="" loading="lazy">`:""}<div class="in"><div class="head"><h3>${esc(p.title)}</h3>${status(p)}</div>
   <span class="mono muted">${esc(p.when)}</span><p>${esc(p.summary)}</p><span class="go">View project →</span></div></a>`}
 function entry(id){const p=P[id];const src=p.thumb||(p.media&&p.media.find(m=>m.img)||{}).img;
