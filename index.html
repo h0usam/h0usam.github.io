@@ -239,16 +239,16 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
    · {h, box:true, ul?, figs?} results card · {h, learned:true, ul} highlight. Bullets may use **bold** lead-ins. */
 const P = {
   vislam:{tab:"research",org:"kfupm",orgLabel:"KFUPM · Saudi Arabia",title:"Onboard visual–inertial SLAM for a GNSS-denied drone",
-    where:"KFUPM · Dept. of Control & Instrumentation Engineering · supervisor Dr. Ramy Rashad",when:"June – September 2026",status:"done",statusText:"Completed · paper under review",
+    where:"KFUPM · Dept. of Control & Instrumentation Engineering · supervisor Dr. Ramy Rashad",when:"June – September 2026",status:"done",statusText:"Completed · paper accepted",
     summary:"Integrated a full sensing and estimation stack on a UAV and measured its accuracy against motion capture.",
     media:[{img:"img/uav_d435i.jpg"},{img:"img/jetson_pixhawk.jpg"}],
-    chips:["ROS 2 Humble","RTAB-Map","PX4","Jetson Orin Nano","RealSense D435i","OptiTrack","Allan variance"],
+    chips:["ROS 2 Humble","RTAB-Map","PX4","Jetson Orin NX","RealSense D435i","OptiTrack","Allan variance"],
     blocks:[
       {h:"Why",p:"Drones inside buildings, under bridges or around industrial structures cannot rely on satellite navigation. Visual–inertial SLAM is the standard answer, but its accuracy on small onboard computers is rarely measured against an independent reference."},
-      {h:"What I did",ul:["Integrated an NVIDIA Jetson Orin Nano, a Pixhawk 6X Pro (PX4) and an Intel RealSense D435i (synchronized stereo infrared + IMU) in ROS 2 Humble.","Calibrated the IMU intrinsically, cutting gravity-magnitude error from 0.069 to 0.002 m/s², and characterized its noise with a 3-hour Allan-variance study.","Recorded runs as ROS 2 bags, replayed them into stereo-inertial RTAB-Map, and scored the estimates against OptiTrack ground truth."]},
-      {h:"Results",box:true,ul:["Absolute trajectory error of 0.100 m RMSE (median 0.084 m) over three trajectories.","Estimated path length within 6.8% of ground truth; orientation tracked through a full yaw revolution.","A reproducible protocol for benchmarking onboard estimators against motion capture."],
-        figs:[{img:"img/kfupm_ape.jpg",cap:"Estimated 3D trajectory coloured by absolute position error (0.037–0.187 m) against the OptiTrack reference (dashed), after SE(3) Umeyama alignment."}]}],
-    pub:"H. Assaad, R. Rashad, “Benchmarking onboard visual–inertial SLAM against motion-capture ground truth,” Journal of Undergraduate Research International (KFUPM), under review, 2026."},
+      {h:"What I did",ul:["Integrated an NVIDIA Jetson Orin NX companion computer, a Pixhawk 6X Pro (PX4) and an Intel RealSense D435i (synchronized stereo infrared + IMU), running ROS 2 Humble over a uXRCE-DDS bridge.","Calibrated the IMU intrinsically, cutting gravity-magnitude error from 0.069 to 0.002 m/s², and characterized its noise with a 3-hour Allan-variance study.","Evaluated stereo visual and visual–inertial odometry (RTAB-Map) against OptiTrack motion capture, both live on the companion computer and offline on every recorded frame."]},
+      {h:"Results",box:true,ul:["Absolute trajectory error of 0.04–0.06 m RMSE when every frame is processed offline.","Onboard processing load identified as the main limit on accuracy when the odometry runs live on the companion computer.","A reproducible protocol for benchmarking onboard estimators against motion capture, set up for the lab."],
+        figs:[{img:"img/kfupm_ape.jpg",cap:"Estimated 3D trajectory coloured by absolute position error against the OptiTrack reference (dashed), after SE(3) Umeyama alignment."}]}],
+    pub:"H. Assaad, R. Rashad, “Evaluating stereo visual and visual–inertial odometry on a UAV companion computer against motion-capture ground truth,” Journal of Undergraduate Research International (KFUPM), accepted, to appear 2027."},
 
   rl:{tab:"research",org:"aub",orgLabel:"AUB · Lebanon",title:"Severity-aware pothole avoidance with reinforcement learning",
     where:"AUB Vision & Robotics Lab · supervisor Dr. Naseem Daher",when:"February – August 2026",status:"done",statusText:"Completed",
@@ -264,7 +264,8 @@ const P = {
         "**Speed control.** It slows down before severe potholes and keeps speed over mild ones, trading time for less damage."]},
       {h:"What I did",ul:["Formulated the problem as a Markov decision process, with discrete and continuous environments sharing one damage model.","Built a Gazebo simulation that reproduces the environment the agent (an autonomous ground vehicle) interacts with closely, so that policies are trained and tested under realistic conditions.","Trained a tabular Q-learning baseline, a steering-only DQN and a DQN with joint steering and speed control.","Computed the exact optimal policy by backward dynamic programming over the finite acyclic state graph and defined a map-invariant Normalized Damage Score (NDS): the share of the achievable damage reduction a policy captures."]},
       {h:"Results",box:true,ul:["Steering DQN: NDS 88.8% ± 1.9% on trained hazard densities and 51.4% on unseen ones (10 seeds), against 13.9% for the tabular baseline.","Severity changes the optimal steering action in only 0.5–2% of states, which motivated speed as a second control channel.","The speed-extended agent slows in proportion to severity (NDS 83.6% ± 2.1%)."],
-        figs:[{img:"img/rl_traj.jpg",cap:"Learned (greedy) trajectories on three maps at moderate hazard density. Line colour is the speed chosen at each step (0.15–0.30 m/step); the grey band is the wheel track (±0.4 m); ✕ marks a hazard contact."}]}]},
+        figs:[{img:"img/rl_traj.jpg",cap:"Learned (greedy) trajectories on three maps at moderate hazard density. Line colour is the speed chosen at each step (0.15–0.30 m/step); the grey band is the wheel track (±0.4 m); ✕ marks a hazard contact."}]}],
+    pub:"A. Assaad, H. Assaad, N. Daher, “Gated-residual policy composition for pothole avoidance in lane-less autonomous highway navigation,” manuscript in preparation, to be submitted to IC2AI 2027."},
 
   fyp:{tab:"projects",title:"Final Year Project",
     where:"Quadruped mobile manipulator for visual inspection in construction sites · MECH 501/502 · advisor Dr. Hussein Hussein · team of four",when:"September 2026 – May 2027",status:"live",statusText:"Fall design complete · spring build",
@@ -413,7 +414,7 @@ const V={
         <h3>Visual–inertial SLAM for a drone without GPS</h3>
         <span class="who">Research intern, Dept. of Control &amp; Instrumentation Engineering, with Dr. Ramy Rashad</span>
         <p>Built the onboard sensing and estimation stack of a UAV (Jetson, PX4, RealSense, ROS 2) and benchmarked its SLAM against motion capture.</p>
-        <div class="key"><span><b>0.100 m</b> trajectory error (RMSE) against OptiTrack</span><span><b>0.069 → 0.002 m/s²</b> IMU gravity error after calibration</span><span>First-author paper under review</span></div>
+        <div class="key"><span><b>0.04–0.06 m</b> trajectory error (RMSE, offline) against OptiTrack</span><span><b>0.069 → 0.002 m/s²</b> IMU gravity error after calibration</span><span>First-author paper accepted (JURI)</span></div>
         <span class="more">Read more →</span></a>
       <a class="mw tone-aub" href="#rl"><div class="top"><span class="org">AUB · Lebanon</span><span class="mono muted">Feb – Aug 2026</span></div>
         <h3>Reinforcement learning for pothole-aware driving</h3>
