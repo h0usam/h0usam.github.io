@@ -2,6 +2,10 @@
 <title>Houssam Assaad</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Houssam Assaad: Mechanical Engineering undergraduate working on control, estimation and optimization for dynamic systems, applied to aerial, ground and legged robots.">
+<meta property="og:title" content="Houssam Assaad">
+<meta property="og:description" content="Research and projects in control, estimation and learning for aerial, ground and legged robots.">
+<meta property="og:image" content="https://h0usam.github.io/img/photo.jpg">
+<meta property="og:url" content="https://h0usam.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -78,14 +82,14 @@ section{display:flex;flex-direction:column;gap:16px}
 .org{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--tone-soft);color:var(--tone);white-space:nowrap}
 
 /* major work (overview) */
-.major{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.major{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
 .mw{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--tone);border-radius:10px;padding:16px;text-decoration:none;color:inherit;transition:border-color .15s}
 .mw:hover{border-color:var(--tone)}
-.mw .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.mw .top{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .mw .who{font-size:.9rem;color:var(--muted)}
 .mw .key{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:10px;font-size:.92rem}
 .mw .key b{font-family:var(--display);font-variant-numeric:tabular-nums;color:var(--tone);font-weight:600}
-.mw .more{font:500 .8rem var(--mono);color:var(--tone)}
+.mw .more{margin-top:auto;font:500 .8rem var(--mono);color:var(--tone)}
 
 /* entry list */
 .list{display:flex;flex-direction:column;gap:12px}
@@ -186,6 +190,20 @@ figcaption{font-size:.82rem;color:var(--muted)}
 .learned{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:16px;display:flex;flex-direction:column;gap:10px}
 .learned ul{gap:8px}
 .learned li b{font-weight:600}
+.related{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--tone,var(--accent));border-radius:10px;padding:14px 16px;text-decoration:none;color:inherit}
+.related:hover{border-color:var(--tone,var(--accent))}
+.related p{font-size:.95rem;color:var(--muted)}
+.related .more{font:500 .82rem var(--mono);color:var(--tone,var(--accent))}
+.tablewrap{overflow-x:auto}
+.tablewrap table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tablewrap th,.tablewrap td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+.tablewrap th:first-child,.tablewrap td:first-child{text-align:left;padding-left:0}
+.tablewrap thead th{font-weight:500;color:var(--muted);vertical-align:bottom}
+.tablewrap tbody th{font-weight:400}
+.tablewrap td:last-child,.tablewrap thead th:last-child{font-weight:600;color:var(--fg)}
+.stack{display:flex;flex-direction:column;gap:18px}
+details.abstract summary{cursor:pointer;font-family:var(--display);font-size:1.15rem;font-weight:600}
+details.abstract p{margin-top:10px;max-width:70ch}
 .flow{display:flex;flex-direction:column;gap:6px}
 .flow .lbl{font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .detail .flow ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;align-items:center;max-width:none}
@@ -214,7 +232,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
       <div class="links">
         <span class="email"><code id="mail">hma151@mail.aub.edu</code><button class="copy" id="copyBtn" type="button">Copy</button></span>
         <a href="https://github.com/h0usam" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/Houssam-Assaad" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/houssam-assaad-8b040b265/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
       </div>
     </div>
@@ -236,23 +254,51 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
 
 <script>
 /* Block types inside an entry: {h, p} paragraph · {h, ul} list · {h, ol} numbered list · {h, flows:[{label, steps, mine}]} pipeline
-   · {h, box:true, ul?, figs?} results card · {h, learned:true, ul} highlight. Bullets may use **bold** lead-ins. */
+   · {h, box:true, table?, ul?, figs?} results card · {h, p, related:id} link to another entry · {h, abstract} collapsible text · {h, learned:true, ul} highlight. Bullets may use **bold** lead-ins. */
 const P = {
-  vislam:{tab:"research",org:"kfupm",orgLabel:"KFUPM · Saudi Arabia",title:"Onboard visual–inertial SLAM for a GNSS-denied drone",
+  vislam:{tab:"research",org:"kfupm",orgLabel:"KFUPM · Saudi Arabia",title:"Visual and visual–inertial odometry for a GNSS-denied drone",
     where:"KFUPM · Dept. of Control & Instrumentation Engineering · supervisor Dr. Ramy Rashad",when:"June – September 2026",status:"done",statusText:"Completed · paper accepted",
     summary:"Integrated a full sensing and estimation stack on a UAV and measured its accuracy against motion capture.",
     media:[{img:"img/uav_d435i.jpg"},{img:"img/jetson_pixhawk.jpg"}],
     chips:["ROS 2 Humble","RTAB-Map","PX4","Jetson Orin NX","RealSense D435i","OptiTrack","Allan variance"],
     blocks:[
-      {h:"Why",p:"Drones inside buildings, under bridges or around industrial structures cannot rely on satellite navigation. Visual–inertial SLAM is the standard answer, but its accuracy on small onboard computers is rarely measured against an independent reference."},
+      {h:"Why",p:"Drones inside buildings, under bridges or around industrial structures cannot rely on satellite navigation. Visual and visual–inertial odometry are a common answer, but their accuracy on small onboard computers is rarely measured against an independent reference."},
       {h:"What I did",ul:["Integrated an NVIDIA Jetson Orin NX companion computer, a Pixhawk 6X Pro (PX4) and an Intel RealSense D435i (synchronized stereo infrared + IMU), running ROS 2 Humble over a uXRCE-DDS bridge.","Calibrated the IMU intrinsically, cutting gravity-magnitude error from 0.069 to 0.002 m/s², and characterized its noise with a 3-hour Allan-variance study.","Evaluated stereo visual and visual–inertial odometry (RTAB-Map) against OptiTrack motion capture, both live on the companion computer and offline on every recorded frame."]},
       {h:"Results",box:true,ul:["Absolute trajectory error of 0.04–0.06 m RMSE when every frame is processed offline.","Onboard processing load identified as the main limit on accuracy when the odometry runs live on the companion computer.","A reproducible protocol for benchmarking onboard estimators against motion capture, set up for the lab."],
         figs:[{img:"img/kfupm_ape.jpg",cap:"Estimated 3D trajectory coloured by absolute position error against the OptiTrack reference (dashed), after SE(3) Umeyama alignment."}]}],
     pub:"H. Assaad, R. Rashad, “Evaluating stereo visual and visual–inertial odometry on a UAV companion computer against motion-capture ground truth,” Journal of Undergraduate Research International (KFUPM), accepted, to appear 2027."},
 
+  potholes:{tab:"research",org:"aub",orgLabel:"AUB · Lebanon",title:"Pothole avoidance in lane-less highway traffic",
+    where:"Conference paper with Ahmad Assaad and Dr. Naseem Daher · AUB",when:"Submitted December 2026",status:"live",statusText:"Submitted to IC2AI 2027",
+    summary:"A driving policy that reuses a learned pothole-avoidance skill in highway traffic, deciding when to keep the maneuver, change it, or slow down and cross.",
+    thumb:"img/pp_thumb.png",
+    chips:["Reinforcement learning","PPO","Policy composition","Residual learning","HighwayEnv","Autonomous driving"],
+    blocks:[
+      {h:"Why",p:"On an empty road, avoiding a pothole is mostly a steering problem. In lane-less traffic, nearby vehicles can occupy the space needed to go around it, and swerving may cause a crash that is much worse than the pothole. The paper asks when a vehicle should keep a learned avoidance maneuver, change it, or give it up and cross slowly."},
+      {h:"How it works",ul:[
+        "**Learn the pothole skill first.** A PPO policy is trained on an empty highway with a damage model based on pothole severity, wheel contact and crossing speed. It is then frozen.",
+        "**Reuse it in traffic.** A second policy sees the surrounding vehicles and receives the lateral move that the pothole skill proposes. A learned **gate** decides how much of that move to keep, and a learned **residual** corrects it for traffic.",
+        "**Control speed separately.** The same policy chooses the acceleration, so it can still slow down when there is no room to steer."]},
+      {h:"Policy structure",figs:[{img:"img/pp_method.png",cap:"The frozen pothole policy (grey) proposes a lateral target. The gate g scales it, the residual d adjusts it, and a low-level controller follows the result."}]},
+      {h:"Results in traffic (simulation)",box:true,
+        table:{head:["","Potholes only","Joint, no gate","Gated residual (final)"],
+          rows:[["Crashes per km","2.69","0.82","0.92"],["Avoidable potholes hit","8%","32%","26%"],["Modeled damage per km","1.54","2.98","1.81"],["Entry speed at severe potholes (m/s)","7.7","9.0","5.2"]]},
+        ul:["Compared with the joint policy without a gate, the final policy lowers modeled damage by **39%** and enters severe potholes at 5.2 instead of 9.0 m/s.",
+          "The crash rate is slightly higher than that policy's (0.92 against 0.82 per km), but about a third of the 2.69 per km recorded when training only for potholes. Surrounding vehicles in the simulator do not yield."]},
+      {h:"The pothole skill on an empty road",figs:[{img:"img/pp_empty_road.png",cap:"Top: wheel paths, with darker potholes being more severe. Bottom: speed along the road. The vehicle steers around what it can avoid and slows to about 4 m/s before the severe pothole that spans the road. Over five training seeds it hit 10% of avoidable potholes."}]},
+      {h:"What the policy does in traffic",stack:true,figs:[
+        {img:"img/pp_blocked.png",cap:"No room to steer: the vehicle (green) holds its course and crosses the medium-severity pothole at reduced speed."},
+        {img:"img/pp_gap.png",cap:"A gap is available: it moves aside and passes the severe pothole without contact."},
+        {img:"img/pp_choice.png",cap:"Two potholes across the road: it takes the less severe one (light blue) and slows down."},
+        {img:"img/pp_share.png",cap:"One full encounter. The pothole skill takes most of the steering on approach (orange), then hands back to traffic driving once the pothole is passed."}]},
+      {h:"Built on my MECH 499 project",related:"rl",p:"My earlier undergraduate research formulated severity-aware pothole avoidance as a Markov decision process and compared learned policies with the exact optimum. That formulation contributed to this paper."},
+      {h:"Abstract",abstract:"Pothole avoidance in laneless traffic requires adapting a learned maneuver when nearby vehicles block its path. We address this policy-composition problem with a gated-residual policy. The gate retains or suppresses the lateral displacement proposed by a pretrained pothole-avoidance policy, and the residual adjusts the resulting target based on surrounding traffic. The pothole policy is first trained on an empty highway using a severity-aware damage model that encourages avoidance when possible and slower traversal when contact is unavoidable. Corridor shaping reduced avoidable hits from 19% to 10%, and the full reward yielded mean entry speeds of 10.0, 8.6, and 6.2 m/s at unavoidable low-, medium-, and high-severity potholes, respectively. In traffic, the final gated-residual policy retained most of the crash reduction achieved by the plain joint policy, recording 0.92 versus 0.82 crashes/km, down from 2.69 for the pothole-only policy. Relative to the plain joint policy, it reduced modeled damage from 2.98 to 1.81 per km, avoidable hits from 32% to 26%, and high-severity entry speed from 9.0 to 5.2 m/s. These results illustrate a learned trade-off between pothole avoidance and traffic navigation. In handcrafted scenarios, the composed policy steers around potholes when gaps are available, slows when traffic blocks avoidance, and chooses the less severe pothole when both paths are open. The gate and residual let the joint policy reuse the learned maneuver while adapting it to traffic."}],
+    links:[["Project page with videos","https://ahmadassaad711.github.io/Pothole-Avoidance-in-Unstructured-Highways/"]],
+    pub:"A. Assaad, H. Assaad, N. Daher, “Gated-residual policy composition for pothole avoidance in lane-less autonomous highway navigation,” submitted to IC2AI 2027."},
+
   rl:{tab:"research",org:"aub",orgLabel:"AUB · Lebanon",title:"Severity-aware pothole avoidance with reinforcement learning",
-    where:"AUB Vision & Robotics Lab · supervisor Dr. Naseem Daher",when:"February – August 2026",status:"done",statusText:"Completed",
-    summary:"A learned driving policy for an autonomous ground vehicle that reduces damage from potholes of different severity, scored against the exact optimum.",
+    where:"MECH 499 undergraduate research · AUB Vision & Robotics Lab · supervisor Dr. Naseem Daher",when:"February – August 2026",status:"done",statusText:"Completed",
+    summary:"A learned driving policy for an autonomous ground vehicle that reduces damage from potholes of different severity, scored against the exact optimum. Its formulation contributed to the lane-less traffic paper above.",
     media:[{img:"img/rl_sim.jpg"}],
     chips:["Reinforcement learning","DQN","Dynamic programming","Gazebo","Python","PyTorch","Gymnasium"],
     blocks:[
@@ -264,8 +310,8 @@ const P = {
         "**Speed control.** It slows down before severe potholes and keeps speed over mild ones, trading time for less damage."]},
       {h:"What I did",ul:["Formulated the problem as a Markov decision process, with discrete and continuous environments sharing one damage model.","Built a Gazebo simulation that reproduces the environment the agent (an autonomous ground vehicle) interacts with closely, so that policies are trained and tested under realistic conditions.","Trained a tabular Q-learning baseline, a steering-only DQN and a DQN with joint steering and speed control.","Computed the exact optimal policy by backward dynamic programming over the finite acyclic state graph and defined a map-invariant Normalized Damage Score (NDS): the share of the achievable damage reduction a policy captures."]},
       {h:"Results",box:true,ul:["Steering DQN: NDS 88.8% ± 1.9% on trained hazard densities and 51.4% on unseen ones (10 seeds), against 13.9% for the tabular baseline.","Severity changes the optimal steering action in only 0.5–2% of states, which motivated speed as a second control channel.","The speed-extended agent slows in proportion to severity (NDS 83.6% ± 2.1%)."],
-        figs:[{img:"img/rl_traj.jpg",cap:"Learned (greedy) trajectories on three maps at moderate hazard density. Line colour is the speed chosen at each step (0.15–0.30 m/step); the grey band is the wheel track (±0.4 m); ✕ marks a hazard contact."}]}],
-    pub:"A. Assaad, H. Assaad, N. Daher, “Gated-residual policy composition for pothole avoidance in lane-less autonomous highway navigation,” manuscript in preparation, to be submitted to IC2AI 2027."},
+        figs:[{img:"img/rl_traj.jpg",cap:"Learned (greedy) trajectories on three maps at moderate hazard density. Line colour is the speed chosen at each step (0.15–0.30 m/step); the grey band is the wheel track (±0.4 m); ✕ marks a hazard contact."}]},
+      {h:"Where it led",related:"potholes",p:"The problem formulation from this project, where damage depends on pothole severity, wheel contact and crossing speed, contributed to a co-authored paper that takes pothole avoidance into lane-less highway traffic. The paper trains different policies (PPO) in a different simulator, so the results on this page are separate from the paper's."}]},
 
   fyp:{tab:"projects",title:"Final Year Project",
     where:"Quadruped mobile manipulator for visual inspection in construction sites · MECH 501/502 · advisor Dr. Hussein Hussein · team of four",when:"September 2026 – May 2027",status:"live",statusText:"Fall design complete · spring build",
@@ -365,7 +411,7 @@ const P = {
       {h:"Experiment",ul:["Fabricated a Plexiglass chip with a serpentine channel by CNC machining and built a syringe pump driven by an Arduino-controlled linear actuator.","Ran dyed-water tests; results showed how sensitive mixing is to small flow imbalances and leakage, which the models do not capture."]},
       {h:"What I took from it",learned:true,ul:["How to take a physical problem, write its governing equations, simplify them with non-dimensional analysis, and solve them numerically in ANSYS.","The same modeling mindset I now use in thermal-system optimization and in modeling robots for control: a clear mathematical model first, then simulation, then the real system."]}]}
 };
-const ORDER={research:["vislam","rl"],projects:["fyp","sbr","nxp","pd525","heatsink","microfluidic"]};
+const ORDER={research:["vislam","potholes","rl"],projects:["fyp","sbr","nxp","pd525","heatsink","microfluidic"]};
 const MINI=[
   {img:"img/boat.jpg",title:"Boat build",meta:"Manufacturing project",short:"built and pool-tested a small motor-driven boat",p:"Fabricated and assembled a small motor-driven boat, then tested it in the pool."},
   {ph:"LabVIEW · Arduino",title:"Closed-loop irrigation system",meta:"May 2025",short:"sensor-driven closed-loop control in LabVIEW",p:"Led the design of irrigation driven by soil-moisture and solar-radiation sensing, with live monitoring and manual override in LabVIEW."},
@@ -408,13 +454,19 @@ const V={
       <p>I am a final-year Mechanical Engineering student at the American University of Beirut, with a minor in Economics.</p>
       <p>My interests span control, robotics and AI: perception and localization of aerial robots without GPS, reinforcement-learning decision making for autonomous vehicles in unstructured environments, and modern control projects that carry a system from analysis to design.</p>
 </div>
-    ${chips(["Reinforcement learning","SLAM","ROS 2","State estimation","Modern control"])}</section>
+    ${chips(["Reinforcement learning","Visual–inertial odometry","ROS 2","State estimation","Modern control"])}</section>
     <section><span class="eyebrow">Major work</span><div class="major">
       <a class="mw tone-kfupm" href="#vislam"><div class="top"><span class="org">KFUPM · Saudi Arabia</span><span class="mono muted">Jun – Sep 2026</span></div>
-        <h3>Visual–inertial SLAM for a drone without GPS</h3>
+        <h3>Visual–inertial odometry for a drone without GPS</h3>
         <span class="who">Research intern, Dept. of Control &amp; Instrumentation Engineering, with Dr. Ramy Rashad</span>
-        <p>Built the onboard sensing and estimation stack of a UAV (Jetson, PX4, RealSense, ROS 2) and benchmarked its SLAM against motion capture.</p>
+        <p>Built the onboard sensing and estimation stack of a UAV (Jetson, PX4, RealSense, ROS 2) and benchmarked its odometry against motion capture.</p>
         <div class="key"><span><b>0.04–0.06 m</b> trajectory error (RMSE, offline) against OptiTrack</span><span><b>0.069 → 0.002 m/s²</b> IMU gravity error after calibration</span><span>First-author paper accepted (JURI)</span></div>
+        <span class="more">Read more →</span></a>
+      <a class="mw tone-aub" href="#potholes"><div class="top"><span class="org">AUB · Lebanon</span><span class="mono muted">Dec 2026</span></div>
+        <h3>Pothole avoidance in lane-less traffic</h3>
+        <span class="who">Co-author, with Ahmad Assaad and Dr. Naseem Daher</span>
+        <p>Reuses a learned pothole-avoidance skill in highway traffic through a gate and a residual that adapt it to nearby vehicles.</p>
+        <div class="key"><span><b>39%</b> less modeled damage than the joint policy without a gate</span><span><b>9.0 → 5.2 m/s</b> entry speed at severe potholes</span><span>Paper submitted to IC2AI 2027</span></div>
         <span class="more">Read more →</span></a>
       <a class="mw tone-aub" href="#rl"><div class="top"><span class="org">AUB · Lebanon</span><span class="mono muted">Feb – Aug 2026</span></div>
         <h3>Reinforcement learning for pothole-aware driving</h3>
@@ -422,9 +474,9 @@ const V={
         <p>Trained a ground vehicle to navigate, align over potholes and slow down before severe ones, and scored it against the exact optimum.</p>
         <div class="key"><span><b>88.8%</b> of the achievable damage reduction (NDS) on trained maps</span><span><b>6×</b> the tabular Q-learning baseline (13.9%)</span></div>
         <span class="more">Read more →</span></a></div></section>
-    <section><span class="eyebrow">Publications</span><ul class="pubs"><li>${esc(P.vislam.pub)}</li></ul></section>
+    <section><span class="eyebrow">Publications</span><ul class="pubs">${ORDER.research.filter(id=>P[id].pub).map(id=>`<li>${esc(P[id].pub)} <a href="#${id}">Summary</a></li>`).join("")}</ul></section>
     <section><span class="eyebrow">Currently</span><div class="list">${["fyp"].map(entry).join("")}</div></section>`,
-  research:()=>`<section><h2>Research</h2><p class="muted">Two completed research projects: state estimation for aerial robots at KFUPM, and learning-based decision making for ground vehicles at AUB.</p></section><div class="list">${ORDER.research.map(entry).join("")}</div>`,
+  research:()=>`<section><h2>Research</h2><p class="muted">State estimation for aerial robots at KFUPM, and learning-based decision making for ground vehicles at AUB, which includes an undergraduate research project and a conference paper that builds on it.</p></section><div class="list">${ORDER.research.map(entry).join("")}</div>`,
   projects:()=>`<section><h2>Projects</h2><p class="muted">Engineering projects, most of them from courses, ordered by how much they shaped my direction.</p></section>
     <div class="boxes">${ORDER.projects.map(box).join("")}</div>
     <section><span class="eyebrow">Also: mechanical design &amp; build</span><div class="smalls">${MINI.map(m=>`<div class="small">${m.img?`<img src="${m.img}" alt="">`:`<div class="ph">${esc(m.ph)}</div>`}<div><b>${esc(m.title)}</b><span>${esc(m.meta)} · ${esc(m.short)}</span></div></div>`).join("")}</div></section>`,
@@ -442,31 +494,36 @@ const V={
       <div><span class="code">English</span><p>Fluent · IELTS Academic 8.0</p></div>
       <div><span class="code">French</span><p>Elementary</p></div></div></section>
     <section><span class="eyebrow">Technical skills</span><div class="skills">
-      <div class="course"><h3>Robotics &amp; autonomy</h3><p class="muted">ROS 2 (Humble/Jazzy), Nav2, Gazebo, RTAB-Map / VI-SLAM, LiDAR-inertial SLAM, PX4/Pixhawk, NVIDIA Jetson, OptiTrack</p></div>
-      <div class="course"><h3>Control, estimation &amp; learning</h3><p class="muted">State-space modeling, PID and state feedback, LQR, observers, IMU calibration and Allan variance, Q-learning, DQN, dynamic programming, optimization</p></div>
+      <div class="course"><h3>Robotics &amp; autonomy</h3><p class="muted">ROS 2 (Humble/Jazzy), Nav2, Gazebo, RTAB-Map visual–inertial odometry, LiDAR-inertial localization (LIO-BIM), PX4/Pixhawk, NVIDIA Jetson, OptiTrack</p></div>
+      <div class="course"><h3>Control, estimation &amp; learning</h3><p class="muted">State-space modeling, PID and state feedback, LQR, observers, IMU calibration and Allan variance, Q-learning, DQN, PPO, dynamic programming, optimization</p></div>
       <div class="course"><h3>Programming</h3><p class="muted">Python (PyTorch, Gymnasium), C/C++, MATLAB/Simulink, embedded C (ESP32, Arduino), LabVIEW, Linux, Git</p></div>
       <div class="course"><h3>Design &amp; manufacturing</h3><p class="muted">SolidWorks (FEA), ANSYS Fluent, CNC machining, 3D printing</p></div></div></section>
     <section><span class="eyebrow">Professional skills</span>${chips(["Leading and coordinating teams","Teaching and mentoring","Technical writing","Debate and negotiation","Cross-disciplinary teamwork"])}</section>`
 };
+const table=t=>`<div class="tablewrap"><table><thead><tr>${t.head.map(c=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,j)=>j?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 function block(b){
-  if(b.box) return `<div class="results"><h3>${esc(b.h)}</h3>${b.ul?`<ul>${b.ul.map(x=>`<li>${rich(x)}</li>`).join("")}</ul>`:""}${(b.figs||[]).map(fig).join("")}</div>`;
+  if(b.related) return `<a class="related${tone(P[b.related])}" href="#${b.related}"><h3>${esc(b.h)}</h3><p>${rich(b.p)}</p><span class="more">${esc(P[b.related].title)} →</span></a>`;
+  if(b.abstract) return `<details class="abstract"><summary>${esc(b.h)}</summary><p>${esc(b.abstract)}</p></details>`;
+  if(b.box) return `<div class="results"><h3>${esc(b.h)}</h3>${b.table?table(b.table):""}${b.ul?`<ul>${b.ul.map(x=>`<li>${rich(x)}</li>`).join("")}</ul>`:""}${(b.figs||[]).map(fig).join("")}</div>`;
   if(b.learned) return `<div class="learned"><h3>${esc(b.h)}</h3><ul>${b.ul.map(x=>`<li>${rich(x)}</li>`).join("")}</ul></div>`;
   if(b.flows) return `<div class="prose"><h3>${esc(b.h)}</h3>${b.flows.map(f=>`<div class="flow${f.mine?" mine":""}"><span class="lbl">${esc(f.label)}</span><ol>${f.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`).join("")}</div>`;
-  if(b.figs) return `<div class="wide"><h3>${esc(b.h)}</h3>${b.figs.map(fig).join("")}</div>`;
+  if(b.figs) return `<div class="wide${b.stack?" stack":""}"><h3>${esc(b.h)}</h3>${b.figs.map(fig).join("")}</div>`;
   if(b.gallery) return `<div class="wide"><h3>${esc(b.h)}</h3><div class="gallery">${b.gallery.map(fig).join("")}</div></div>`;
   const body=b.p?`<p>${rich(b.p)}</p>`:b.ol?`<ol>${b.ol.map(x=>`<li>${rich(x)}</li>`).join("")}</ol>`:`<ul>${b.ul.map(x=>`<li>${rich(x)}</li>`).join("")}</ul>`;
   return `<div class="prose"><h3>${esc(b.h)}</h3>${body}</div>`}
 function detail(id){const p=P[id];
-  return `<a class="back" href="#${p.tab}">← Back to ${p.tab}</a><article class="detail">
+  return `<a class="back" href="#${p.tab}">← Back to ${p.tab}</a><article class="detail${tone(p)}">
     <div class="hero-meta">${orgTag(p)}<span class="meta mono">${esc(p.when)}</span>${status(p)}</div>
     <h2>${esc(p.title)}</h2><p class="muted">${esc(p.where)}</p>
     ${p.media&&p.media.length?`<div class="gallery">${p.media.map(fig).join("")}</div>`:""}
     ${p.blocks.map(block).join("")}
+    ${p.links?`<div class="links">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</div>`:""}
     ${p.pub?`<p class="muted" style="font-size:.9rem">${esc(p.pub)}</p>`:""}
     ${chips(p.chips)}</article>`}
 function render(){let h=(location.hash||"#overview").slice(1);
   let tab=TABS.includes(h)?h:(P[h]?P[h].tab:"overview");
   document.getElementById("view").innerHTML=P[h]?detail(h):V[tab]();
+  document.title=(P[h]?P[h].title+" · ":"")+"Houssam Assaad";
   document.querySelectorAll("#tabs a").forEach(a=>a.getAttribute("href")==="#"+tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   if(P[h]||TABS.includes(h)) window.scrollTo({top:Math.min(window.scrollY,document.querySelector("header.top").offsetHeight)});
 }
