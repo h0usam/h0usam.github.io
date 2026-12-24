@@ -200,7 +200,7 @@ figcaption{font-size:.82rem;color:var(--muted)}
 .tablewrap th:first-child,.tablewrap td:first-child{text-align:left;padding-left:0}
 .tablewrap thead th{font-weight:500;color:var(--muted);vertical-align:bottom}
 .tablewrap tbody th{font-weight:400}
-.tablewrap td:last-child,.tablewrap thead th:last-child{font-weight:600;color:var(--fg)}
+.tablewrap:not(.even) td:last-child,.tablewrap:not(.even) thead th:last-child{font-weight:600;color:var(--fg)}
 .stack{display:flex;flex-direction:column;gap:18px}
 details.abstract summary{cursor:pointer;font-family:var(--display);font-size:1.15rem;font-weight:600}
 details.abstract p{margin-top:10px;max-width:70ch}
@@ -254,18 +254,30 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
 
 <script>
 /* Block types inside an entry: {h, p} paragraph · {h, ul} list · {h, ol} numbered list · {h, flows:[{label, steps, mine}]} pipeline
-   · {h, box:true, table?, ul?, figs?} results card · {h, p, related:id} link to another entry · {h, abstract} collapsible text · {h, learned:true, ul} highlight. Bullets may use **bold** lead-ins. */
+   · {h, box:true, table? (last column highlighted unless even:true), ul?, figs?} results card · {h, p, related:id} link to another entry · {h, abstract} collapsible text · {h, learned:true, ul} highlight. Bullets may use **bold** lead-ins. */
 const P = {
   vislam:{tab:"research",org:"kfupm",orgLabel:"KFUPM · Saudi Arabia",title:"Visual and visual–inertial odometry for a GNSS-denied drone",
     where:"KFUPM · Dept. of Control & Instrumentation Engineering · supervisor Dr. Ramy Rashad",when:"June – September 2026",status:"done",statusText:"Completed · paper accepted",
-    summary:"Integrated a full sensing and estimation stack on a UAV and measured its accuracy against motion capture.",
+    summary:"Integrated a full sensing and estimation stack on a UAV and measured its accuracy against motion capture, both live on the onboard computer and offline.",
     media:[{img:"img/uav_d435i.jpg"},{img:"img/jetson_pixhawk.jpg"}],
     chips:["ROS 2 Humble","RTAB-Map","PX4","Jetson Orin NX","RealSense D435i","OptiTrack","Allan variance"],
     blocks:[
       {h:"Why",p:"Drones inside buildings, under bridges or around industrial structures cannot rely on satellite navigation. Visual and visual–inertial odometry are a common answer, but their accuracy on small onboard computers is rarely measured against an independent reference."},
-      {h:"What I did",ul:["Integrated an NVIDIA Jetson Orin NX companion computer, a Pixhawk 6X Pro (PX4) and an Intel RealSense D435i (synchronized stereo infrared + IMU), running ROS 2 Humble over a uXRCE-DDS bridge.","Calibrated the IMU intrinsically, cutting gravity-magnitude error from 0.069 to 0.002 m/s², and characterized its noise with a 3-hour Allan-variance study.","Evaluated stereo visual and visual–inertial odometry (RTAB-Map) against OptiTrack motion capture, both live on the companion computer and offline on every recorded frame."]},
-      {h:"Results",box:true,ul:["Absolute trajectory error of 0.04–0.06 m RMSE when every frame is processed offline.","Onboard processing load identified as the main limit on accuracy when the odometry runs live on the companion computer.","A reproducible protocol for benchmarking onboard estimators against motion capture, set up for the lab."],
-        figs:[{img:"img/kfupm_ape.jpg",cap:"Estimated 3D trajectory coloured by absolute position error against the OptiTrack reference (dashed), after SE(3) Umeyama alignment."}]}],
+      {h:"What I did",ul:[
+        "**Built the stack.** Integrated an NVIDIA Jetson Orin NX companion computer, a Pixhawk 6X Pro (PX4) and an Intel RealSense D435i (synchronized stereo infrared + IMU), running ROS 2 Humble over a uXRCE-DDS bridge.",
+        "**Characterized the IMU.** Calibrated it intrinsically, cutting gravity-magnitude error from 0.069 to 0.002 m/s², and measured its noise with a 3-hour Allan-variance study.",
+        "**Measured the accuracy.** Compared RTAB-Map's stereo visual odometry (VO), running live on the companion computer, with an OptiTrack reference on three closed-loop runs. The drone was carried by hand, not flown.",
+        "**Separated the causes of error.** Processed the same recordings again offline with nearly every frame, with images only (VO) and with images and IMU (VIO)."]},
+      {h:"Experiment",figs:[{img:"img/kfupm_pipeline.png",cap:"Data flow. The odometry runs live while the raw camera, IMU and OptiTrack data are recorded, so the same runs can be processed again offline and compared with the same reference."}]},
+      {h:"Results",box:true,
+        table:{even:true,head:["Position error (RMSE, m)","Live VO","Offline VO","Offline VIO"],
+          rows:[["Run 1, tracking lost when live","0.286","0.038","0.052"],["Run 2, fast motion at the end","0.148","0.063","0.062"],["Run 3, slowest run","0.100","0.056","0.056"]]},
+        ul:["With nearly every frame processed, all three runs are tracked to **0.04–0.06 m**, under 1% of the distance travelled.",
+          "Live on the companion computer, the odometry ran at only 3.0–10.5 Hz and the error rose to 0.10–0.29 m. Both live failures disappear offline, which points to **onboard processing load** as the main limit rather than the sensor or the algorithm.",
+          "Adding the IMU did not measurably change position accuracy. It referenced roll and pitch to gravity and, on run 3, reduced the maximum yaw deviation from 17.3° to 11.9°."]},
+      {h:"Estimated paths against motion capture",figs:[{img:"img/kfupm_topviews.png",cap:"Top view of the three runs. The offline estimates (orange, green) follow the OptiTrack reference (dashed) throughout. The live estimate (blue) stops early in run 1 and jumps at the end of run 2."}]},
+      {h:"Run 3 in 3D",gallery:[{img:"img/kfupm_ape.jpg",fit:true,cap:"Live trajectory of run 3, coloured by position error against the OptiTrack reference (dashed), after SE(3) alignment."}]},
+      {h:"Abstract",abstract:"Reliable pose estimation without satellite navigation is essential for unmanned aerial operations in occluded environments, and onboard visual and visual–inertial odometry are established solutions. Their accuracy on compute-constrained hardware, using the platform’s own sensors, is rarely measured against an independent reference. This paper characterizes a GNSS-denied stack built on an NVIDIA Jetson companion computer coupled to a Pixhawk 6X Pro flight controller, with an Intel RealSense D435i supplying hardware-synchronized stereo infrared imagery and inertial measurements to RTAB-Map’s odometry. The platform was hand-carried rather than flown, so propeller vibration and flight dynamics were excluded. Its IMU was calibrated intrinsically, reducing gravity-magnitude error from 0.069 to 0.002 m/s², and characterized by Allan variance, yielding a velocity random walk of 1.35×10⁻³ m/s/√s and gyroscope bias instability of 1.7 to 4.4 °/h. Across three closed-loop runs referenced to OptiTrack motion capture, the stereo visual odometry computed live on the companion computer, at 3.0 to 10.5 Hz, reached 0.100 to 0.286 m absolute trajectory error (RMSE); the larger errors come from lost tracking in one run and erroneous poses during fast motion in another. Processing the same recordings offline with every frame, stereo visual and visual–inertial odometry both reached 0.04 to 0.06 m on all runs. The inertial measurements did not measurably change position accuracy, but referenced roll and pitch to gravity and, on one run, reduced the maximum yaw deviation from 17.3° to 11.9°. The results identify the onboard processing load as the main limit on accuracy in this configuration."}],
     pub:"H. Assaad, R. Rashad, “Evaluating stereo visual and visual–inertial odometry on a UAV companion computer against motion-capture ground truth,” Journal of Undergraduate Research International (KFUPM), accepted, to appear 2027."},
 
   potholes:{tab:"research",org:"aub",orgLabel:"AUB · Lebanon",title:"Pothole avoidance in lane-less highway traffic",
@@ -500,7 +512,7 @@ const V={
       <div class="course"><h3>Design &amp; manufacturing</h3><p class="muted">SolidWorks (FEA), ANSYS Fluent, CNC machining, 3D printing</p></div></div></section>
     <section><span class="eyebrow">Professional skills</span>${chips(["Leading and coordinating teams","Teaching and mentoring","Technical writing","Debate and negotiation","Cross-disciplinary teamwork"])}</section>`
 };
-const table=t=>`<div class="tablewrap"><table><thead><tr>${t.head.map(c=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,j)=>j?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const table=t=>`<div class="tablewrap${t.even?" even":""}"><table><thead><tr>${t.head.map(c=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,j)=>j?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 function block(b){
   if(b.related) return `<a class="related${tone(P[b.related])}" href="#${b.related}"><h3>${esc(b.h)}</h3><p>${rich(b.p)}</p><span class="more">${esc(P[b.related].title)} →</span></a>`;
   if(b.abstract) return `<details class="abstract"><summary>${esc(b.h)}</summary><p>${esc(b.abstract)}</p></details>`;
